@@ -1,8 +1,8 @@
 {
  "schema": 1,
- "version": 2026110100,
- "generatedAt": "2026-11-01T13:33:41+00:00",
- "source": "MF 'Dane dotyczące obligacji detalicznych' https://www.gov.pl/attachment/f5fb73ad-cc95-4e47-a943-5910596ac527 (Last-Modified 2026-10-26); early-redemption fee from listy emisyjne, obligacjeskarbowe.pl",
+ "version": 2026112500,
+ "generatedAt": "2026-11-25T17:23:11+00:00",
+ "source": "MF 'Dane dotyczące obligacji detalicznych' https://www.gov.pl/attachment/5f04608e-880a-4f67-9115-cbe91b17cc4d (Last-Modified 2026-11-10); early-redemption fee from listy emisyjne, obligacjeskarbowe.pl",
  "series": {
   "OTS1026": {
    "type": "OTS",
@@ -147,13 +147,28 @@
     "0.0375",
     "0.0375",
     "0.0375",
+    "0.0375",
     "0.0375"
    ],
    "margin": "0.0000",
    "earlyRedemptionFee": "0.50",
    "conversionPrice": "99.90",
    "firstRateFixed": true,
-   "source": "XLS"
+   "source": "XLS",
+   "rateSources": [
+    "XLS",
+    "XLS",
+    "XLS",
+    "XLS",
+    "XLS",
+    "XLS",
+    "XLS",
+    "XLS",
+    "XLS",
+    "XLS",
+    "XLS",
+    "TO"
+   ]
   },
   "ROR0227": {
    "type": "ROR",
@@ -168,13 +183,27 @@
     "0.0375",
     "0.0375",
     "0.0375",
+    "0.0375",
     "0.0375"
    ],
    "margin": "0.0000",
    "earlyRedemptionFee": "0.50",
    "conversionPrice": "99.90",
    "firstRateFixed": true,
-   "source": "XLS"
+   "source": "XLS",
+   "rateSources": [
+    "XLS",
+    "XLS",
+    "XLS",
+    "XLS",
+    "XLS",
+    "XLS",
+    "XLS",
+    "XLS",
+    "XLS",
+    "XLS",
+    "TO"
+   ]
   },
   "ROR0327": {
    "type": "ROR",
@@ -188,13 +217,26 @@
     "0.0375",
     "0.0375",
     "0.0375",
+    "0.0375",
     "0.0375"
    ],
    "margin": "0.0000",
    "earlyRedemptionFee": "0.50",
    "conversionPrice": "99.90",
    "firstRateFixed": true,
-   "source": "XLS"
+   "source": "XLS",
+   "rateSources": [
+    "XLS",
+    "XLS",
+    "XLS",
+    "XLS",
+    "XLS",
+    "XLS",
+    "XLS",
+    "XLS",
+    "XLS",
+    "TO"
+   ]
   },
   "ROR0427": {
    "type": "ROR",
@@ -207,13 +249,25 @@
     "0.0375",
     "0.0375",
     "0.0375",
+    "0.0375",
     "0.0375"
    ],
    "margin": "0.0000",
    "earlyRedemptionFee": "0.50",
    "conversionPrice": "99.90",
    "firstRateFixed": true,
-   "source": "XLS"
+   "source": "XLS",
+   "rateSources": [
+    "XLS",
+    "XLS",
+    "XLS",
+    "XLS",
+    "XLS",
+    "XLS",
+    "XLS",
+    "XLS",
+    "TO"
+   ]
   },
   "ROR0527": {
    "type": "ROR",
@@ -225,13 +279,24 @@
     "0.0375",
     "0.0375",
     "0.0375",
+    "0.0375",
     "0.0375"
    ],
    "margin": "0.0000",
    "earlyRedemptionFee": "0.50",
    "conversionPrice": "99.90",
    "firstRateFixed": true,
-   "source": "XLS"
+   "source": "XLS",
+   "rateSources": [
+    "XLS",
+    "XLS",
+    "XLS",
+    "XLS",
+    "XLS",
+    "XLS",
+    "XLS",
+    "TO"
+   ]
   },
   "ROR0627": {
    "type": "ROR",
@@ -242,13 +307,23 @@
     "0.0375",
     "0.0375",
     "0.0375",
+    "0.0375",
     "0.0375"
    ],
    "margin": "0.0000",
    "earlyRedemptionFee": "0.50",
    "conversionPrice": "99.90",
    "firstRateFixed": true,
-   "source": "XLS"
+   "source": "XLS",
+   "rateSources": [
+    "XLS",
+    "XLS",
+    "XLS",
+    "XLS",
+    "XLS",
+    "XLS",
+    "TO"
+   ]
   },
   "ROR0727": {
    "type": "ROR",
@@ -258,13 +333,22 @@
     "0.0375",
     "0.0375",
     "0.0375",
+    "0.0375",
     "0.0375"
    ],
    "margin": "0.0000",
    "earlyRedemptionFee": "0.50",
    "conversionPrice": "99.90",
    "firstRateFixed": true,
-   "source": "XLS"
+   "source": "XLS",
+   "rateSources": [
+    "XLS",
+    "XLS",
+    "XLS",
+    "XLS",
+    "XLS",
+    "TO"
+   ]
   },
   "ROR0827": {
    "type": "ROR",
@@ -273,17 +357,46 @@
     "0.0400",
     "0.0375",
     "0.0375",
+    "0.0375",
     "0.0375"
    ],
    "margin": "0.0000",
    "earlyRedemptionFee": "0.50",
    "conversionPrice": "99.90",
    "firstRateFixed": true,
-   "source": "XLS"
+   "source": "XLS",
+   "rateSources": [
+    "XLS",
+    "XLS",
+    "XLS",
+    "XLS",
+    "TO"
+   ]
   },
   "ROR0927": {
    "type": "ROR",
    "saleMonth": "2026-09",
+   "rates": [
+    "0.0400",
+    "0.0375",
+    "0.0375",
+    "0.0375"
+   ],
+   "margin": "0.0000",
+   "earlyRedemptionFee": "0.50",
+   "conversionPrice": "99.90",
+   "firstRateFixed": true,
+   "source": "XLS",
+   "rateSources": [
+    "XLS",
+    "XLS",
+    "XLS",
+    "TO"
+   ]
+  },
+  "ROR1027": {
+   "type": "ROR",
+   "saleMonth": "2026-10",
    "rates": [
     "0.0400",
     "0.0375",
@@ -293,11 +406,16 @@
    "earlyRedemptionFee": "0.50",
    "conversionPrice": "99.90",
    "firstRateFixed": true,
-   "source": "XLS"
+   "source": "XLS",
+   "rateSources": [
+    "XLS",
+    "XLS",
+    "TO"
+   ]
   },
-  "ROR1027": {
+  "ROR1127": {
    "type": "ROR",
-   "saleMonth": "2026-10",
+   "saleMonth": "2026-11",
    "rates": [
     "0.0400",
     "0.0375"
@@ -306,11 +424,15 @@
    "earlyRedemptionFee": "0.50",
    "conversionPrice": "99.90",
    "firstRateFixed": true,
-   "source": "XLS"
+   "source": "XLS",
+   "rateSources": [
+    "XLS",
+    "TO"
+   ]
   },
-  "ROR1127": {
+  "ROR1227": {
    "type": "ROR",
-   "saleMonth": "2026-11",
+   "saleMonth": "2026-12",
    "rates": [
     "0.0400"
    ],
@@ -318,7 +440,7 @@
    "earlyRedemptionFee": "0.50",
    "conversionPrice": "99.90",
    "firstRateFixed": true,
-   "source": "XLS"
+   "source": "LE"
   },
   "DOR1026": {
    "type": "DOR",
@@ -451,13 +573,40 @@
     "0.0390",
     "0.0390",
     "0.0390",
+    "0.0390",
     "0.0390"
    ],
    "margin": "0.0015",
    "earlyRedemptionFee": "0.70",
    "conversionPrice": "99.90",
    "firstRateFixed": true,
-   "source": "XLS"
+   "source": "XLS",
+   "rateSources": [
+    "XLS",
+    "XLS",
+    "XLS",
+    "XLS",
+    "XLS",
+    "XLS",
+    "XLS",
+    "XLS",
+    "XLS",
+    "XLS",
+    "XLS",
+    "XLS",
+    "XLS",
+    "XLS",
+    "XLS",
+    "XLS",
+    "XLS",
+    "XLS",
+    "XLS",
+    "XLS",
+    "XLS",
+    "XLS",
+    "XLS",
+    "TO"
+   ]
   },
   "DOR0227": {
    "type": "DOR",
@@ -484,13 +633,39 @@
     "0.0390",
     "0.0390",
     "0.0390",
+    "0.0390",
     "0.0390"
    ],
    "margin": "0.0015",
    "earlyRedemptionFee": "0.70",
    "conversionPrice": "99.90",
    "firstRateFixed": true,
-   "source": "XLS"
+   "source": "XLS",
+   "rateSources": [
+    "XLS",
+    "XLS",
+    "XLS",
+    "XLS",
+    "XLS",
+    "XLS",
+    "XLS",
+    "XLS",
+    "XLS",
+    "XLS",
+    "XLS",
+    "XLS",
+    "XLS",
+    "XLS",
+    "XLS",
+    "XLS",
+    "XLS",
+    "XLS",
+    "XLS",
+    "XLS",
+    "XLS",
+    "XLS",
+    "TO"
+   ]
   },
   "DOR0327": {
    "type": "DOR",
@@ -516,13 +691,38 @@
     "0.0390",
     "0.0390",
     "0.0390",
+    "0.0390",
     "0.0390"
    ],
    "margin": "0.0015",
    "earlyRedemptionFee": "0.70",
    "conversionPrice": "99.90",
    "firstRateFixed": true,
-   "source": "XLS"
+   "source": "XLS",
+   "rateSources": [
+    "XLS",
+    "XLS",
+    "XLS",
+    "XLS",
+    "XLS",
+    "XLS",
+    "XLS",
+    "XLS",
+    "XLS",
+    "XLS",
+    "XLS",
+    "XLS",
+    "XLS",
+    "XLS",
+    "XLS",
+    "XLS",
+    "XLS",
+    "XLS",
+    "XLS",
+    "XLS",
+    "XLS",
+    "TO"
+   ]
   },
   "DOR0427": {
    "type": "DOR",
@@ -547,13 +747,37 @@
     "0.0390",
     "0.0390",
     "0.0390",
+    "0.0390",
     "0.0390"
    ],
    "margin": "0.0015",
    "earlyRedemptionFee": "0.70",
    "conversionPrice": "99.90",
    "firstRateFixed": true,
-   "source": "XLS"
+   "source": "XLS",
+   "rateSources": [
+    "XLS",
+    "XLS",
+    "XLS",
+    "XLS",
+    "XLS",
+    "XLS",
+    "XLS",
+    "XLS",
+    "XLS",
+    "XLS",
+    "XLS",
+    "XLS",
+    "XLS",
+    "XLS",
+    "XLS",
+    "XLS",
+    "XLS",
+    "XLS",
+    "XLS",
+    "XLS",
+    "TO"
+   ]
   },
   "DOR0527": {
    "type": "DOR",
@@ -577,13 +801,36 @@
     "0.0390",
     "0.0390",
     "0.0390",
+    "0.0390",
     "0.0390"
    ],
    "margin": "0.0015",
    "earlyRedemptionFee": "0.70",
    "conversionPrice": "99.90",
    "firstRateFixed": true,
-   "source": "XLS"
+   "source": "XLS",
+   "rateSources": [
+    "XLS",
+    "XLS",
+    "XLS",
+    "XLS",
+    "XLS",
+    "XLS",
+    "XLS",
+    "XLS",
+    "XLS",
+    "XLS",
+    "XLS",
+    "XLS",
+    "XLS",
+    "XLS",
+    "XLS",
+    "XLS",
+    "XLS",
+    "XLS",
+    "XLS",
+    "TO"
+   ]
   },
   "DOR0627": {
    "type": "DOR",
@@ -606,13 +853,35 @@
     "0.0390",
     "0.0390",
     "0.0390",
+    "0.0390",
     "0.0390"
    ],
    "margin": "0.0015",
    "earlyRedemptionFee": "0.70",
    "conversionPrice": "99.90",
    "firstRateFixed": true,
-   "source": "XLS"
+   "source": "XLS",
+   "rateSources": [
+    "XLS",
+    "XLS",
+    "XLS",
+    "XLS",
+    "XLS",
+    "XLS",
+    "XLS",
+    "XLS",
+    "XLS",
+    "XLS",
+    "XLS",
+    "XLS",
+    "XLS",
+    "XLS",
+    "XLS",
+    "XLS",
+    "XLS",
+    "XLS",
+    "TO"
+   ]
   },
   "DOR0727": {
    "type": "DOR",
@@ -634,13 +903,34 @@
     "0.0390",
     "0.0390",
     "0.0390",
+    "0.0390",
     "0.0390"
    ],
    "margin": "0.0015",
    "earlyRedemptionFee": "0.70",
    "conversionPrice": "99.90",
    "firstRateFixed": true,
-   "source": "XLS"
+   "source": "XLS",
+   "rateSources": [
+    "XLS",
+    "XLS",
+    "XLS",
+    "XLS",
+    "XLS",
+    "XLS",
+    "XLS",
+    "XLS",
+    "XLS",
+    "XLS",
+    "XLS",
+    "XLS",
+    "XLS",
+    "XLS",
+    "XLS",
+    "XLS",
+    "XLS",
+    "TO"
+   ]
   },
   "DOR0827": {
    "type": "DOR",
@@ -661,13 +951,33 @@
     "0.0390",
     "0.0390",
     "0.0390",
+    "0.0390",
     "0.0390"
    ],
    "margin": "0.0015",
    "earlyRedemptionFee": "0.70",
    "conversionPrice": "99.90",
    "firstRateFixed": true,
-   "source": "XLS"
+   "source": "XLS",
+   "rateSources": [
+    "XLS",
+    "XLS",
+    "XLS",
+    "XLS",
+    "XLS",
+    "XLS",
+    "XLS",
+    "XLS",
+    "XLS",
+    "XLS",
+    "XLS",
+    "XLS",
+    "XLS",
+    "XLS",
+    "XLS",
+    "XLS",
+    "TO"
+   ]
   },
   "DOR0927": {
    "type": "DOR",
@@ -687,13 +997,32 @@
     "0.0390",
     "0.0390",
     "0.0390",
+    "0.0390",
     "0.0390"
    ],
    "margin": "0.0015",
    "earlyRedemptionFee": "0.70",
    "conversionPrice": "99.90",
    "firstRateFixed": true,
-   "source": "XLS"
+   "source": "XLS",
+   "rateSources": [
+    "XLS",
+    "XLS",
+    "XLS",
+    "XLS",
+    "XLS",
+    "XLS",
+    "XLS",
+    "XLS",
+    "XLS",
+    "XLS",
+    "XLS",
+    "XLS",
+    "XLS",
+    "XLS",
+    "XLS",
+    "TO"
+   ]
   },
   "DOR1027": {
    "type": "DOR",
@@ -712,13 +1041,31 @@
     "0.0390",
     "0.0390",
     "0.0390",
+    "0.0390",
     "0.0390"
    ],
    "margin": "0.0015",
    "earlyRedemptionFee": "0.70",
    "conversionPrice": "99.90",
    "firstRateFixed": true,
-   "source": "XLS"
+   "source": "XLS",
+   "rateSources": [
+    "XLS",
+    "XLS",
+    "XLS",
+    "XLS",
+    "XLS",
+    "XLS",
+    "XLS",
+    "XLS",
+    "XLS",
+    "XLS",
+    "XLS",
+    "XLS",
+    "XLS",
+    "XLS",
+    "TO"
+   ]
   },
   "DOR1127": {
    "type": "DOR",
@@ -736,13 +1083,30 @@
     "0.0390",
     "0.0390",
     "0.0390",
+    "0.0390",
     "0.0390"
    ],
    "margin": "0.0015",
    "earlyRedemptionFee": "0.70",
    "conversionPrice": "99.90",
    "firstRateFixed": true,
-   "source": "XLS"
+   "source": "XLS",
+   "rateSources": [
+    "XLS",
+    "XLS",
+    "XLS",
+    "XLS",
+    "XLS",
+    "XLS",
+    "XLS",
+    "XLS",
+    "XLS",
+    "XLS",
+    "XLS",
+    "XLS",
+    "XLS",
+    "TO"
+   ]
   },
   "DOR1227": {
    "type": "DOR",
@@ -759,13 +1123,29 @@
     "0.0390",
     "0.0390",
     "0.0390",
+    "0.0390",
     "0.0390"
    ],
    "margin": "0.0015",
    "earlyRedemptionFee": "0.70",
    "conversionPrice": "99.90",
    "firstRateFixed": true,
-   "source": "XLS"
+   "source": "XLS",
+   "rateSources": [
+    "XLS",
+    "XLS",
+    "XLS",
+    "XLS",
+    "XLS",
+    "XLS",
+    "XLS",
+    "XLS",
+    "XLS",
+    "XLS",
+    "XLS",
+    "XLS",
+    "TO"
+   ]
   },
   "DOR0128": {
    "type": "DOR",
@@ -781,13 +1161,28 @@
     "0.0390",
     "0.0390",
     "0.0390",
+    "0.0390",
     "0.0390"
    ],
    "margin": "0.0015",
    "earlyRedemptionFee": "0.70",
    "conversionPrice": "99.90",
    "firstRateFixed": true,
-   "source": "XLS"
+   "source": "XLS",
+   "rateSources": [
+    "XLS",
+    "XLS",
+    "XLS",
+    "XLS",
+    "XLS",
+    "XLS",
+    "XLS",
+    "XLS",
+    "XLS",
+    "XLS",
+    "XLS",
+    "TO"
+   ]
   },
   "DOR0228": {
    "type": "DOR",
@@ -802,13 +1197,27 @@
     "0.0390",
     "0.0390",
     "0.0390",
+    "0.0390",
     "0.0390"
    ],
    "margin": "0.0015",
    "earlyRedemptionFee": "0.70",
    "conversionPrice": "99.90",
    "firstRateFixed": true,
-   "source": "XLS"
+   "source": "XLS",
+   "rateSources": [
+    "XLS",
+    "XLS",
+    "XLS",
+    "XLS",
+    "XLS",
+    "XLS",
+    "XLS",
+    "XLS",
+    "XLS",
+    "XLS",
+    "TO"
+   ]
   },
   "DOR0328": {
    "type": "DOR",
@@ -822,13 +1231,26 @@
     "0.0390",
     "0.0390",
     "0.0390",
+    "0.0390",
     "0.0390"
    ],
    "margin": "0.0015",
    "earlyRedemptionFee": "0.70",
    "conversionPrice": "99.90",
    "firstRateFixed": true,
-   "source": "XLS"
+   "source": "XLS",
+   "rateSources": [
+    "XLS",
+    "XLS",
+    "XLS",
+    "XLS",
+    "XLS",
+    "XLS",
+    "XLS",
+    "XLS",
+    "XLS",
+    "TO"
+   ]
   },
   "DOR0428": {
    "type": "DOR",
@@ -841,13 +1263,25 @@
     "0.0390",
     "0.0390",
     "0.0390",
+    "0.0390",
     "0.0390"
    ],
    "margin": "0.0015",
    "earlyRedemptionFee": "0.70",
    "conversionPrice": "99.90",
    "firstRateFixed": true,
-   "source": "XLS"
+   "source": "XLS",
+   "rateSources": [
+    "XLS",
+    "XLS",
+    "XLS",
+    "XLS",
+    "XLS",
+    "XLS",
+    "XLS",
+    "XLS",
+    "TO"
+   ]
   },
   "DOR0528": {
    "type": "DOR",
@@ -859,13 +1293,24 @@
     "0.0390",
     "0.0390",
     "0.0390",
+    "0.0390",
     "0.0390"
    ],
    "margin": "0.0015",
    "earlyRedemptionFee": "0.70",
    "conversionPrice": "99.90",
    "firstRateFixed": true,
-   "source": "XLS"
+   "source": "XLS",
+   "rateSources": [
+    "XLS",
+    "XLS",
+    "XLS",
+    "XLS",
+    "XLS",
+    "XLS",
+    "XLS",
+    "TO"
+   ]
   },
   "DOR0628": {
    "type": "DOR",
@@ -876,13 +1321,23 @@
     "0.0390",
     "0.0390",
     "0.0390",
+    "0.0390",
     "0.0390"
    ],
    "margin": "0.0015",
    "earlyRedemptionFee": "0.70",
    "conversionPrice": "99.90",
    "firstRateFixed": true,
-   "source": "XLS"
+   "source": "XLS",
+   "rateSources": [
+    "XLS",
+    "XLS",
+    "XLS",
+    "XLS",
+    "XLS",
+    "XLS",
+    "TO"
+   ]
   },
   "DOR0728": {
    "type": "DOR",
@@ -892,13 +1347,22 @@
     "0.0390",
     "0.0390",
     "0.0390",
+    "0.0390",
     "0.0390"
    ],
    "margin": "0.0015",
    "earlyRedemptionFee": "0.70",
    "conversionPrice": "99.90",
    "firstRateFixed": true,
-   "source": "XLS"
+   "source": "XLS",
+   "rateSources": [
+    "XLS",
+    "XLS",
+    "XLS",
+    "XLS",
+    "XLS",
+    "TO"
+   ]
   },
   "DOR0828": {
    "type": "DOR",
@@ -907,17 +1371,46 @@
     "0.0415",
     "0.0390",
     "0.0390",
+    "0.0390",
     "0.0390"
    ],
    "margin": "0.0015",
    "earlyRedemptionFee": "0.70",
    "conversionPrice": "99.90",
    "firstRateFixed": true,
-   "source": "XLS"
+   "source": "XLS",
+   "rateSources": [
+    "XLS",
+    "XLS",
+    "XLS",
+    "XLS",
+    "TO"
+   ]
   },
   "DOR0928": {
    "type": "DOR",
    "saleMonth": "2026-09",
+   "rates": [
+    "0.0415",
+    "0.0390",
+    "0.0390",
+    "0.0390"
+   ],
+   "margin": "0.0015",
+   "earlyRedemptionFee": "0.70",
+   "conversionPrice": "99.90",
+   "firstRateFixed": true,
+   "source": "XLS",
+   "rateSources": [
+    "XLS",
+    "XLS",
+    "XLS",
+    "TO"
+   ]
+  },
+  "DOR1028": {
+   "type": "DOR",
+   "saleMonth": "2026-10",
    "rates": [
     "0.0415",
     "0.0390",
@@ -927,11 +1420,16 @@
    "earlyRedemptionFee": "0.70",
    "conversionPrice": "99.90",
    "firstRateFixed": true,
-   "source": "XLS"
+   "source": "XLS",
+   "rateSources": [
+    "XLS",
+    "XLS",
+    "TO"
+   ]
   },
-  "DOR1028": {
+  "DOR1128": {
    "type": "DOR",
-   "saleMonth": "2026-10",
+   "saleMonth": "2026-11",
    "rates": [
     "0.0415",
     "0.0390"
@@ -940,11 +1438,15 @@
    "earlyRedemptionFee": "0.70",
    "conversionPrice": "99.90",
    "firstRateFixed": true,
-   "source": "XLS"
+   "source": "XLS",
+   "rateSources": [
+    "XLS",
+    "TO"
+   ]
   },
-  "DOR1128": {
+  "DOR1228": {
    "type": "DOR",
-   "saleMonth": "2026-11",
+   "saleMonth": "2026-12",
    "rates": [
     "0.0415"
    ],
@@ -952,7 +1454,7 @@
    "earlyRedemptionFee": "0.70",
    "conversionPrice": "99.90",
    "firstRateFixed": true,
-   "source": "XLS"
+   "source": "LE"
   },
   "TOS1026": {
    "type": "TOS",
@@ -1486,6 +1988,20 @@
    "firstRateFixed": true,
    "source": "XLS"
   },
+  "TOS1229": {
+   "type": "TOS",
+   "saleMonth": "2026-12",
+   "rates": [
+    "0.0440",
+    "0.0440",
+    "0.0440"
+   ],
+   "margin": null,
+   "earlyRedemptionFee": "1.00",
+   "conversionPrice": "99.90",
+   "firstRateFixed": true,
+   "source": "LE"
+  },
   "COI1026": {
    "type": "COI",
    "saleMonth": "2022-10",
@@ -1702,13 +2218,20 @@
    "rates": [
     "0.0675",
     "0.0625",
-    "0.0405"
+    "0.0405",
+    "0.0475"
    ],
    "margin": "0.0125",
    "earlyRedemptionFee": "0.70",
    "conversionPrice": "99.90",
    "firstRateFixed": true,
-   "source": "XLS"
+   "source": "XLS",
+   "rateSources": [
+    "XLS",
+    "XLS",
+    "XLS",
+    "TO"
+   ]
   },
   "COI0128": {
    "type": "COI",
@@ -1869,13 +2392,19 @@
    "saleMonth": "2024-12",
    "rates": [
     "0.0630",
-    "0.0430"
+    "0.0430",
+    "0.0500"
    ],
    "margin": "0.0150",
    "earlyRedemptionFee": "2.00",
    "conversionPrice": "99.90",
    "firstRateFixed": true,
-   "source": "XLS"
+   "source": "XLS",
+   "rateSources": [
+    "XLS",
+    "XLS",
+    "TO"
+   ]
   },
   "COI0129": {
    "type": "COI",
@@ -2024,13 +2553,18 @@
    "type": "COI",
    "saleMonth": "2025-12",
    "rates": [
+    "0.0500",
     "0.0500"
    ],
    "margin": "0.0150",
    "earlyRedemptionFee": "2.00",
    "conversionPrice": "99.90",
    "firstRateFixed": true,
-   "source": "XLS"
+   "source": "XLS",
+   "rateSources": [
+    "XLS",
+    "TO"
+   ]
   },
   "COI0130": {
    "type": "COI",
@@ -2163,6 +2697,18 @@
    "conversionPrice": "99.90",
    "firstRateFixed": true,
    "source": "XLS"
+  },
+  "COI1230": {
+   "type": "COI",
+   "saleMonth": "2026-12",
+   "rates": [
+    "0.0475"
+   ],
+   "margin": "0.0150",
+   "earlyRedemptionFee": "2.00",
+   "conversionPrice": "99.90",
+   "firstRateFixed": true,
+   "source": "LE"
   },
   "EDO1026": {
    "type": "EDO",
@@ -2470,13 +3016,26 @@
     "0.1940",
     "0.0810",
     "0.0650",
-    "0.0430"
+    "0.0430",
+    "0.0500"
    ],
    "margin": "0.0150",
    "earlyRedemptionFee": "2.00",
    "conversionPrice": "99.90",
    "firstRateFixed": true,
-   "source": "XLS"
+   "source": "XLS",
+   "rateSources": [
+    "XLS",
+    "XLS",
+    "XLS",
+    "XLS",
+    "XLS",
+    "XLS",
+    "XLS",
+    "XLS",
+    "XLS",
+    "TO"
+   ]
   },
   "EDO0128": {
    "type": "EDO",
@@ -2709,13 +3268,25 @@
     "0.1940",
     "0.0810",
     "0.0650",
-    "0.0430"
+    "0.0430",
+    "0.0500"
    ],
    "margin": "0.0150",
    "earlyRedemptionFee": "2.00",
    "conversionPrice": "99.90",
    "firstRateFixed": true,
-   "source": "XLS"
+   "source": "XLS",
+   "rateSources": [
+    "XLS",
+    "XLS",
+    "XLS",
+    "XLS",
+    "XLS",
+    "XLS",
+    "XLS",
+    "XLS",
+    "TO"
+   ]
   },
   "EDO0129": {
    "type": "EDO",
@@ -2936,13 +3507,24 @@
     "0.1940",
     "0.0810",
     "0.0650",
-    "0.0430"
+    "0.0430",
+    "0.0500"
    ],
    "margin": "0.0150",
    "earlyRedemptionFee": "2.00",
    "conversionPrice": "99.90",
    "firstRateFixed": true,
-   "source": "XLS"
+   "source": "XLS",
+   "rateSources": [
+    "XLS",
+    "XLS",
+    "XLS",
+    "XLS",
+    "XLS",
+    "XLS",
+    "XLS",
+    "TO"
+   ]
   },
   "EDO0130": {
    "type": "EDO",
@@ -3151,13 +3733,23 @@
     "0.1890",
     "0.0760",
     "0.0600",
-    "0.0380"
+    "0.0380",
+    "0.0450"
    ],
    "margin": "0.0100",
    "earlyRedemptionFee": "2.00",
    "conversionPrice": "99.90",
    "firstRateFixed": true,
-   "source": "XLS"
+   "source": "XLS",
+   "rateSources": [
+    "XLS",
+    "XLS",
+    "XLS",
+    "XLS",
+    "XLS",
+    "XLS",
+    "TO"
+   ]
   },
   "EDO0131": {
    "type": "EDO",
@@ -3354,13 +3946,22 @@
     "0.1890",
     "0.0760",
     "0.0600",
-    "0.0380"
+    "0.0380",
+    "0.0450"
    ],
    "margin": "0.0100",
    "earlyRedemptionFee": "2.00",
    "conversionPrice": "99.90",
    "firstRateFixed": true,
-   "source": "XLS"
+   "source": "XLS",
+   "rateSources": [
+    "XLS",
+    "XLS",
+    "XLS",
+    "XLS",
+    "XLS",
+    "TO"
+   ]
   },
   "EDO0132": {
    "type": "EDO",
@@ -3545,13 +4146,21 @@
     "0.0725",
     "0.0785",
     "0.0625",
-    "0.0405"
+    "0.0405",
+    "0.0475"
    ],
    "margin": "0.0125",
    "earlyRedemptionFee": "2.00",
    "conversionPrice": "99.90",
    "firstRateFixed": true,
-   "source": "XLS"
+   "source": "XLS",
+   "rateSources": [
+    "XLS",
+    "XLS",
+    "XLS",
+    "XLS",
+    "TO"
+   ]
   },
   "EDO0133": {
    "type": "EDO",
@@ -3724,13 +4333,20 @@
    "rates": [
     "0.0700",
     "0.0650",
-    "0.0430"
+    "0.0430",
+    "0.0500"
    ],
    "margin": "0.0150",
    "earlyRedemptionFee": "2.00",
    "conversionPrice": "99.90",
    "firstRateFixed": true,
-   "source": "XLS"
+   "source": "XLS",
+   "rateSources": [
+    "XLS",
+    "XLS",
+    "XLS",
+    "TO"
+   ]
   },
   "EDO0134": {
    "type": "EDO",
@@ -3891,13 +4507,19 @@
    "saleMonth": "2024-12",
    "rates": [
     "0.0655",
-    "0.0480"
+    "0.0480",
+    "0.0550"
    ],
    "margin": "0.0200",
    "earlyRedemptionFee": "3.00",
    "conversionPrice": "99.90",
    "firstRateFixed": true,
-   "source": "XLS"
+   "source": "XLS",
+   "rateSources": [
+    "XLS",
+    "XLS",
+    "TO"
+   ]
   },
   "EDO0135": {
    "type": "EDO",
@@ -4046,13 +4668,18 @@
    "type": "EDO",
    "saleMonth": "2025-12",
    "rates": [
-    "0.0560"
+    "0.0560",
+    "0.0550"
    ],
    "margin": "0.0200",
    "earlyRedemptionFee": "3.00",
    "conversionPrice": "99.90",
    "firstRateFixed": true,
-   "source": "XLS"
+   "source": "XLS",
+   "rateSources": [
+    "XLS",
+    "TO"
+   ]
   },
   "EDO0136": {
    "type": "EDO",
@@ -4185,6 +4812,18 @@
    "conversionPrice": "99.90",
    "firstRateFixed": true,
    "source": "XLS"
+  },
+  "EDO1236": {
+   "type": "EDO",
+   "saleMonth": "2026-12",
+   "rates": [
+    "0.0535"
+   ],
+   "margin": "0.0200",
+   "earlyRedemptionFee": "3.00",
+   "conversionPrice": "99.90",
+   "firstRateFixed": true,
+   "source": "LE"
   },
   "ROS1026": {
    "type": "ROS",
@@ -4432,13 +5071,22 @@
     "0.1915",
     "0.0785",
     "0.0625",
-    "0.0405"
+    "0.0405",
+    "0.0475"
    ],
    "margin": "0.0125",
    "earlyRedemptionFee": "0.70",
    "conversionPrice": null,
    "firstRateFixed": true,
-   "source": "XLS"
+   "source": "XLS",
+   "rateSources": [
+    "XLS",
+    "XLS",
+    "XLS",
+    "XLS",
+    "XLS",
+    "TO"
+   ]
   },
   "ROS0128": {
    "type": "ROS",
@@ -4623,13 +5271,21 @@
     "0.0720",
     "0.0810",
     "0.0650",
-    "0.0430"
+    "0.0430",
+    "0.0500"
    ],
    "margin": "0.0150",
    "earlyRedemptionFee": "0.70",
    "conversionPrice": null,
    "firstRateFixed": true,
-   "source": "XLS"
+   "source": "XLS",
+   "rateSources": [
+    "XLS",
+    "XLS",
+    "XLS",
+    "XLS",
+    "TO"
+   ]
   },
   "ROS0129": {
    "type": "ROS",
@@ -4802,13 +5458,20 @@
    "rates": [
     "0.0695",
     "0.0675",
-    "0.0455"
+    "0.0455",
+    "0.0525"
    ],
    "margin": "0.0175",
    "earlyRedemptionFee": "0.70",
    "conversionPrice": null,
    "firstRateFixed": true,
-   "source": "XLS"
+   "source": "XLS",
+   "rateSources": [
+    "XLS",
+    "XLS",
+    "XLS",
+    "TO"
+   ]
   },
   "ROS0130": {
    "type": "ROS",
@@ -4969,13 +5632,19 @@
    "saleMonth": "2024-12",
    "rates": [
     "0.0650",
-    "0.0480"
+    "0.0480",
+    "0.0550"
    ],
    "margin": "0.0200",
    "earlyRedemptionFee": "2.00",
    "conversionPrice": null,
    "firstRateFixed": true,
-   "source": "XLS"
+   "source": "XLS",
+   "rateSources": [
+    "XLS",
+    "XLS",
+    "TO"
+   ]
   },
   "ROS0131": {
    "type": "ROS",
@@ -5124,13 +5793,18 @@
    "type": "ROS",
    "saleMonth": "2025-12",
    "rates": [
-    "0.0520"
+    "0.0520",
+    "0.0550"
    ],
    "margin": "0.0200",
    "earlyRedemptionFee": "2.00",
    "conversionPrice": null,
    "firstRateFixed": true,
-   "source": "XLS"
+   "source": "XLS",
+   "rateSources": [
+    "XLS",
+    "TO"
+   ]
   },
   "ROS0132": {
    "type": "ROS",
@@ -5264,6 +5938,18 @@
    "firstRateFixed": true,
    "source": "XLS"
   },
+  "ROS1232": {
+   "type": "ROS",
+   "saleMonth": "2026-12",
+   "rates": [
+    "0.0500"
+   ],
+   "margin": "0.0200",
+   "earlyRedemptionFee": "2.00",
+   "conversionPrice": null,
+   "firstRateFixed": true,
+   "source": "LE"
+  },
   "ROD1028": {
    "type": "ROD",
    "saleMonth": "2016-10",
@@ -5321,13 +6007,27 @@
     "0.1990",
     "0.0860",
     "0.0700",
-    "0.0480"
+    "0.0480",
+    "0.0550"
    ],
    "margin": "0.0200",
    "earlyRedemptionFee": "2.00",
    "conversionPrice": null,
    "firstRateFixed": true,
-   "source": "XLS"
+   "source": "XLS",
+   "rateSources": [
+    "XLS",
+    "XLS",
+    "XLS",
+    "XLS",
+    "XLS",
+    "XLS",
+    "XLS",
+    "XLS",
+    "XLS",
+    "XLS",
+    "TO"
+   ]
   },
   "ROD0129": {
    "type": "ROD",
@@ -5572,13 +6272,26 @@
     "0.1990",
     "0.0860",
     "0.0700",
-    "0.0480"
+    "0.0480",
+    "0.0550"
    ],
    "margin": "0.0200",
    "earlyRedemptionFee": "2.00",
    "conversionPrice": null,
    "firstRateFixed": true,
-   "source": "XLS"
+   "source": "XLS",
+   "rateSources": [
+    "XLS",
+    "XLS",
+    "XLS",
+    "XLS",
+    "XLS",
+    "XLS",
+    "XLS",
+    "XLS",
+    "XLS",
+    "TO"
+   ]
   },
   "ROD0130": {
    "type": "ROD",
@@ -5811,13 +6524,25 @@
     "0.1990",
     "0.0860",
     "0.0700",
-    "0.0480"
+    "0.0480",
+    "0.0550"
    ],
    "margin": "0.0200",
    "earlyRedemptionFee": "2.00",
    "conversionPrice": null,
    "firstRateFixed": true,
-   "source": "XLS"
+   "source": "XLS",
+   "rateSources": [
+    "XLS",
+    "XLS",
+    "XLS",
+    "XLS",
+    "XLS",
+    "XLS",
+    "XLS",
+    "XLS",
+    "TO"
+   ]
   },
   "ROD0131": {
    "type": "ROD",
@@ -6253,13 +6978,23 @@
     "0.1940",
     "0.0810",
     "0.0650",
-    "0.0430"
+    "0.0430",
+    "0.0500"
    ],
    "margin": "0.0150",
    "earlyRedemptionFee": "2.00",
    "conversionPrice": null,
    "firstRateFixed": true,
-   "source": "XLS"
+   "source": "XLS",
+   "rateSources": [
+    "XLS",
+    "XLS",
+    "XLS",
+    "XLS",
+    "XLS",
+    "XLS",
+    "TO"
+   ]
   },
   "ROD0133": {
    "type": "ROD",
@@ -6456,13 +7191,22 @@
     "0.1940",
     "0.0810",
     "0.0650",
-    "0.0430"
+    "0.0430",
+    "0.0500"
    ],
    "margin": "0.0150",
    "earlyRedemptionFee": "2.00",
    "conversionPrice": null,
    "firstRateFixed": true,
-   "source": "XLS"
+   "source": "XLS",
+   "rateSources": [
+    "XLS",
+    "XLS",
+    "XLS",
+    "XLS",
+    "XLS",
+    "TO"
+   ]
   },
   "ROD0134": {
    "type": "ROD",
@@ -6647,13 +7391,21 @@
     "0.0750",
     "0.0835",
     "0.0675",
-    "0.0455"
+    "0.0455",
+    "0.0525"
    ],
    "margin": "0.0175",
    "earlyRedemptionFee": "2.00",
    "conversionPrice": null,
    "firstRateFixed": true,
-   "source": "XLS"
+   "source": "XLS",
+   "rateSources": [
+    "XLS",
+    "XLS",
+    "XLS",
+    "XLS",
+    "TO"
+   ]
   },
   "ROD0135": {
    "type": "ROD",
@@ -6826,13 +7578,20 @@
    "rates": [
     "0.0725",
     "0.0700",
-    "0.0480"
+    "0.0480",
+    "0.0550"
    ],
    "margin": "0.0200",
    "earlyRedemptionFee": "2.00",
    "conversionPrice": null,
    "firstRateFixed": true,
-   "source": "XLS"
+   "source": "XLS",
+   "rateSources": [
+    "XLS",
+    "XLS",
+    "XLS",
+    "TO"
+   ]
   },
   "ROD0136": {
    "type": "ROD",
@@ -6993,13 +7752,19 @@
    "saleMonth": "2024-12",
    "rates": [
     "0.0680",
-    "0.0530"
+    "0.0530",
+    "0.0600"
    ],
    "margin": "0.0250",
    "earlyRedemptionFee": "3.00",
    "conversionPrice": null,
    "firstRateFixed": true,
-   "source": "XLS"
+   "source": "XLS",
+   "rateSources": [
+    "XLS",
+    "XLS",
+    "TO"
+   ]
   },
   "ROD0137": {
    "type": "ROD",
@@ -7148,13 +7913,18 @@
    "type": "ROD",
    "saleMonth": "2025-12",
    "rates": [
-    "0.0585"
+    "0.0585",
+    "0.0600"
    ],
    "margin": "0.0250",
    "earlyRedemptionFee": "3.00",
    "conversionPrice": null,
    "firstRateFixed": true,
-   "source": "XLS"
+   "source": "XLS",
+   "rateSources": [
+    "XLS",
+    "TO"
+   ]
   },
   "ROD0138": {
    "type": "ROD",
@@ -7287,6 +8057,18 @@
    "conversionPrice": null,
    "firstRateFixed": true,
    "source": "XLS"
+  },
+  "ROD1238": {
+   "type": "ROD",
+   "saleMonth": "2026-12",
+   "rates": [
+    "0.0560"
+   ],
+   "margin": "0.0250",
+   "earlyRedemptionFee": "3.00",
+   "conversionPrice": null,
+   "firstRateFixed": true,
+   "source": "LE"
   }
  }
 }
