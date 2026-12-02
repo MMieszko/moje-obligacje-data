@@ -1,21 +1,9 @@
 {
  "schema": 1,
- "version": 2026112600,
- "generatedAt": "2026-11-26T16:55:27+00:00",
+ "version": 2026120200,
+ "generatedAt": "2026-12-02T02:40:35+00:00",
  "source": "MF 'Dane dotyczące obligacji detalicznych' https://www.gov.pl/attachment/2937d270-885b-43ae-a564-21b19a655a24 (Last-Modified 2026-11-26); early-redemption fee from listy emisyjne, obligacjeskarbowe.pl",
  "series": {
-  "OTS1026": {
-   "type": "OTS",
-   "saleMonth": "2026-07",
-   "rates": [
-    "0.0200"
-   ],
-   "margin": null,
-   "earlyRedemptionFee": "0.00",
-   "conversionPrice": "100.00",
-   "firstRateFixed": true,
-   "source": "XLS"
-  },
   "OTS1126": {
    "type": "OTS",
    "saleMonth": "2026-08",
@@ -73,29 +61,6 @@
    "margin": null,
    "earlyRedemptionFee": "0.00",
    "conversionPrice": "100.00",
-   "firstRateFixed": true,
-   "source": "XLS"
-  },
-  "ROR1026": {
-   "type": "ROR",
-   "saleMonth": "2025-10",
-   "rates": [
-    "0.0475",
-    "0.0450",
-    "0.0425",
-    "0.0400",
-    "0.0400",
-    "0.0400",
-    "0.0375",
-    "0.0375",
-    "0.0375",
-    "0.0375",
-    "0.0375",
-    "0.0375"
-   ],
-   "margin": "0.0000",
-   "earlyRedemptionFee": "0.50",
-   "conversionPrice": "99.90",
    "firstRateFixed": true,
    "source": "XLS"
   },
@@ -351,41 +316,6 @@
    ],
    "margin": "0.0000",
    "earlyRedemptionFee": "0.50",
-   "conversionPrice": "99.90",
-   "firstRateFixed": true,
-   "source": "XLS"
-  },
-  "DOR1026": {
-   "type": "DOR",
-   "saleMonth": "2024-10",
-   "rates": [
-    "0.0590",
-    "0.0590",
-    "0.0590",
-    "0.0590",
-    "0.0590",
-    "0.0590",
-    "0.0590",
-    "0.0590",
-    "0.0540",
-    "0.0540",
-    "0.0515",
-    "0.0515",
-    "0.0490",
-    "0.0465",
-    "0.0440",
-    "0.0415",
-    "0.0415",
-    "0.0415",
-    "0.0390",
-    "0.0390",
-    "0.0390",
-    "0.0390",
-    "0.0390",
-    "0.0390"
-   ],
-   "margin": "0.0015",
-   "earlyRedemptionFee": "0.70",
    "conversionPrice": "99.90",
    "firstRateFixed": true,
    "source": "XLS"
@@ -1024,20 +954,6 @@
    "firstRateFixed": true,
    "source": "XLS"
   },
-  "TOS1026": {
-   "type": "TOS",
-   "saleMonth": "2023-10",
-   "rates": [
-    "0.0685",
-    "0.0685",
-    "0.0685"
-   ],
-   "margin": null,
-   "earlyRedemptionFee": "0.70",
-   "conversionPrice": "99.90",
-   "firstRateFixed": true,
-   "source": "XLS"
-  },
   "TOS1126": {
    "type": "TOS",
    "saleMonth": "2023-11",
@@ -1566,21 +1482,6 @@
    ],
    "margin": null,
    "earlyRedemptionFee": "1.00",
-   "conversionPrice": "99.90",
-   "firstRateFixed": true,
-   "source": "XLS"
-  },
-  "COI1026": {
-   "type": "COI",
-   "saleMonth": "2022-10",
-   "rates": [
-    "0.0700",
-    "0.1110",
-    "0.0530",
-    "0.0390"
-   ],
-   "margin": "0.0100",
-   "earlyRedemptionFee": "0.70",
    "conversionPrice": "99.90",
    "firstRateFixed": true,
    "source": "XLS"
@@ -2260,27 +2161,6 @@
    "margin": "0.0150",
    "earlyRedemptionFee": "2.00",
    "conversionPrice": "99.90",
-   "firstRateFixed": true,
-   "source": "XLS"
-  },
-  "EDO1026": {
-   "type": "EDO",
-   "saleMonth": "2016-10",
-   "rates": [
-    "0.0250",
-    "0.0330",
-    "0.0350",
-    "0.0440",
-    "0.0440",
-    "0.0700",
-    "0.1760",
-    "0.1160",
-    "0.0580",
-    "0.0440"
-   ],
-   "margin": "0.0150",
-   "earlyRedemptionFee": "2.00",
-   "conversionPrice": "99.70",
    "firstRateFixed": true,
    "source": "XLS"
   },
@@ -4303,23 +4183,6 @@
    "margin": "0.0200",
    "earlyRedemptionFee": "3.00",
    "conversionPrice": "99.90",
-   "firstRateFixed": true,
-   "source": "XLS"
-  },
-  "ROS1026": {
-   "type": "ROS",
-   "saleMonth": "2020-10",
-   "rates": [
-    "0.0150",
-    "0.0675",
-    "0.1735",
-    "0.1135",
-    "0.0555",
-    "0.0415"
-   ],
-   "margin": "0.0125",
-   "earlyRedemptionFee": "0.70",
-   "conversionPrice": null,
    "firstRateFixed": true,
    "source": "XLS"
   },
