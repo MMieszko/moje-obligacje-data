@@ -90,15 +90,33 @@ class Xls(unittest.TestCase):
 
 
 class Le(unittest.TestCase):
-    def test_listing_keys_by_label_and_strips_suffix(self):
-        m = b.parse_le_listing(read("le_listing_sample.html"))
-        self.assertEqual(m["EDO0829"], "/listy-emisyjne/?id=edo07829")   # site typo in id
-        self.assertEqual(m["EDO1028"], "/listy-emisyjne/?id=edo01028")
-        self.assertEqual(m["OTS0826"], "/archiwum-listow-emisyjnych/?id=ots0826")
+    def test_listing_keys_by_name(self):
+        m = b.parse_le_listing(read("le_listing_sample.json"))
+        self.assertEqual(m["EDO1236"], "edo1236")
+        self.assertEqual(m["EDO0829"], "edo07829")   # site typo in id
+        self.assertEqual(m["OTS0327"], "ots0327")
 
     def test_pdf_link(self):
-        self.assertEqual(b.parse_le_pdf_link(read("le_listing_sample.html")),
-                         "https://www.obligacjeskarbowe.pl/media_files/4f5f6353-fdcd-4b7e-b44f-63088098c534.pdf")
+        self.assertEqual(b.parse_pdf_link('{"file_url":"/api/public/284eb758-8651-4a1c-81f8-a1d45ad526ad.pdf","name":"EDO1236"}'),
+                         "https://www.obligacjeskarbowe.pl/api/public/284eb758-8651-4a1c-81f8-a1d45ad526ad.pdf")
+
+    def test_pdf_link_refuses_anything_else(self):
+        for bad in ("", "null", "[]", "{}", '{"file_url": null}', '{"file_url": "https://example.com/api/public/ab.pdf"}',
+                    '{"file_url": "/api/public/../x.pdf"}', "<html>Przerwa techniczna</html>"):
+            with self.assertRaises(b.BuildError, msg=bad):
+                b.parse_pdf_link(bad)
+
+    def test_matured_series_gone_from_listing_uses_cached_pdf(self):
+        with tempfile.TemporaryDirectory() as d:
+            old, b.CACHE = b.CACHE, d
+            try:
+                with self.assertRaises(b.BuildError):
+                    b.load_le("ROR1027", "ROR", {}, True)
+                b.atomic_write(os.path.join(d, "le", "ROR1027.pdf"), b"%PDF-1.4 x")
+                b.atomic_write(os.path.join(d, "le", "ROR1027.txt"), read("le_ror1027.txt").encode("utf-8"))
+                self.assertEqual(b.load_le("ROR1027", "ROR", {}, True).first_rate, D("0.0400"))
+            finally:
+                b.CACHE = old
 
     def test_ror_fee_two_clauses_same_amount(self):
         t = b.parse_le_text(read("le_ror1027.txt"), "ROR")
@@ -146,7 +164,7 @@ class UnknownTypes(unittest.TestCase):
         self.assertEqual(b.code_maturity_month("ROD1038", self.TODAY), (2038, 10))
 
     def test_listing_labels_with_two_letter_prefix(self):
-        m = b.parse_le_listing('<option value="/listy-emisyjne/?id=nw1229,nw">NW1229</option>')
+        m = b.parse_le_listing('{"nw": [{"id": "nw1229", "name": "NW1229"}]}')
         self.assertEqual(b.find_unknown_types(m, self.TODAY), {"NW": ["NW1229"]})
 
 
@@ -312,11 +330,11 @@ class InterestTable(unittest.TestCase):
         self.assertEqual(b.parse_to_text(read("to_edo1027_p10.txt")), (D("0.0490"), "EDO1027", 10))
 
     def test_parse_to_listing(self):
-        h = ('<option value="211751,edo" data-id="edo"> EDO1027 </option>'
-             '<option value="23845,211751" data-id="211751"> 2026-10-01 -&gt; 2027-10-01 </option>')
+        h = ('[{"id":"edo1027","name":"EDO1027","category":"edo","tables":'
+             '[{"id":91,"label":"2026-10-01 -> 2027-10-01"},{"id":92,"label":"2025-10-01 -> 2026-10-01"}]}]')
         issues, tables = b.parse_to_listing(h)
-        self.assertEqual(issues, {"EDO1027": "211751"})
-        self.assertEqual(tables, {"211751": {dt.date(2026, 10, 1): "23845"}})
+        self.assertEqual(issues, {"EDO1027": "edo1027"})
+        self.assertEqual(tables, {"edo1027": {dt.date(2026, 10, 1): "91", dt.date(2025, 10, 1): "92"}})
 
     def test_candidate_order(self):
         mk = lambda c, start, n: b.XlsSeries(c, "EDO", start, [D("0.05")] * n, D("0.02"), None)  # noqa: E731
@@ -359,13 +377,17 @@ class CacheSafety(unittest.TestCase):
 
 
 class Audit2Rules(unittest.TestCase):
-    def test_html_kinds_need_content(self):
+    def test_page_kinds_need_content(self):
         maint = b"<html><body>Przerwa techniczna</body></html>"
-        for kind in ("mf_page", "le_listing", "to_listing", "page_with_pdf"):
+        for kind in ("mf_page", "le_listing", "to_listing", "doc_json"):
             self.assertFalse(b._valid(maint, kind), kind)
-        self.assertTrue(b._valid(b'<html><a href="/media_files/ab12-cd.pdf">', "page_with_pdf"))
-        self.assertTrue(b._valid(b'<html><option value="/listy-emisyjne/?id=edo1036,edo">', "le_listing"))
-        self.assertTrue(b._valid(b'<html><option value="23845,211751">', "to_listing"))
+        for empty in (b"[]", b"{}", b"null", b'{"edo": []}', b'[{"id":"edo1027","name":"EDO1027","tables":[]}]'):
+            for kind in ("le_listing", "to_listing", "doc_json"):
+                self.assertFalse(b._valid(empty, kind), (empty, kind))
+        self.assertTrue(b._valid(b'{"file_url":"/api/public/ab12-cd.pdf","name":"X"}', "doc_json"))
+        self.assertTrue(b._valid(b'{"edo":[{"id":"edo1036","name":"EDO1036"}]}', "le_listing"))
+        self.assertTrue(b._valid(b'[{"id":"edo1027","name":"EDO1027","tables":[{"id":9,"label":"2026-10-01 -> 2027-10-01"}]}]',
+                                 "to_listing"))
 
     def test_le_only_jump_vs_previous_offer(self):
         t = b.parse_le_text(read("le_ror1027.txt"), "ROR")

@@ -43,10 +43,11 @@ USER_AGENT = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHT
 REQUEST_DELAY_S = 1.0
 MF_PAGE = "https://www.gov.pl/web/finanse/obligacje-detaliczne1"
 OS_BASE = "https://www.obligacjeskarbowe.pl"
-# (url, cache name, max age h): the current listing must be fresh daily (new offer appears ~21st-25th)
-LE_LISTINGS = [(f"{OS_BASE}/listy-emisyjne/?id=edo1036", "le_listing_0.html", 20),
-               (f"{OS_BASE}/archiwum-listow-emisyjnych/", "le_listing_1.html", 24 * 7)]
-TO_LISTING = (f"{OS_BASE}/tabela-odsetkowa/", "to/listing.html", 20)
+OS_API = f"{OS_BASE}/api/modules"     # JSON behind the site's own pages (new site since 2026-12-04)
+# (url, cache name, max age h): the listings must be fresh daily (new offer appears ~21st-25th)
+LE_LISTING = (f"{OS_API}/treasury-bond-issue-filter-options", "le_listing.json", 20)
+TO_LISTING = (f"{OS_API}/treasury-bond-table-filter-options", "to_listing.json", 20)
+DOC_MAX_AGE_H = 20          # JSON with a document's PDF link; asked only while the PDF is not cached
 
 # type -> (months to maturity, months per interest period); mirrors core BondType.kt
 TYPES = {
@@ -90,10 +91,8 @@ ANCHORS = {
 MAX_FIRST_RATE_JUMP = Decimal("0.015")   # LE-only series: period-1 rate vs previous month's offer of the type
 ALERTS_PATH = os.path.join(HERE, "alerts.out")
 UNVERIFIED = "unverified: "              # prefix of verify_to_anchors messages that are alerts, not errors
-PDF_LINK = rb"/media_files/[0-9a-f-]+\.pdf"
+PDF_LINK = r"/api/public/[0-9a-f-]+\.pdf"
 MARK_MF_PAGE = "obligacji detalicznych".encode()
-MARK_LE_LISTING = rb'value="/(?:listy-emisyjne|archiwum-listow-emisyjnych)/\?id='
-MARK_TO_LISTING = rb'value="\d+,\d+"'
 
 
 class BuildError(Exception):
@@ -162,19 +161,27 @@ def expected_known_periods(btype: str, sale_start: dt.date, as_of: dt.date) -> i
 # ---------------------------------------------------------------- HTTP with cache
 
 _last_request = [0.0]
+def _parses(parser, b: bytes) -> bool:
+    """`parser` accepts the body and finds something in it (an empty listing is not a listing)."""
+    try:
+        return bool(parser(b.decode("utf-8")))
+    except (BuildError, UnicodeDecodeError):
+        return False
+
+
 def _is_html(b: bytes) -> bool:
     return b"<html" in b[:4096].lower() or b"<!doctype html" in b[:4096].lower()
 
 
-# kind -> check of the downloaded bytes. HTML kinds also require a content marker: a 200 maintenance/WAF
-# page is a valid HTML document but not the page we asked for.
+# kind -> check of the downloaded bytes. The MF page also requires a content marker and the JSON kinds must
+# parse into what we need: a 200 maintenance/WAF page is a valid HTML document but not what we asked for.
 SIGNATURES = {"pdf": lambda b: b.startswith(b"%PDF"),
               "xls": lambda b: b.startswith(bytes.fromhex("D0CF11E0A1B11AE1")),
               "html": _is_html,
               "mf_page": lambda b: _is_html(b) and MARK_MF_PAGE in b,
-              "le_listing": lambda b: _is_html(b) and re.search(MARK_LE_LISTING, b) is not None,
-              "to_listing": lambda b: _is_html(b) and re.search(MARK_TO_LISTING, b) is not None,
-              "page_with_pdf": lambda b: _is_html(b) and re.search(PDF_LINK, b) is not None}
+              "le_listing": lambda b: _parses(parse_le_listing, b),
+              "to_listing": lambda b: _parses(lambda t: parse_to_listing(t)[1], b),
+              "doc_json": lambda b: _parses(parse_pdf_link, b)}
 
 
 def _valid(body: bytes, kind: str | None) -> bool:
@@ -182,6 +189,15 @@ def _valid(body: bytes, kind: str | None) -> bool:
 
 
 FALLBACKS: list[str] = []   # cache names served stale because the network failed (reported as alerts)
+
+
+def pdf_cached(pdf_name: str) -> bool:
+    """A valid PDF is in the cache (documents are immutable: no request needed)."""
+    try:
+        with open(os.path.join(CACHE, pdf_name), "rb") as f:
+            return _valid(f.read(8), "pdf")
+    except FileNotFoundError:
+        return False
 
 
 def atomic_write(path: str, body: bytes) -> None:
@@ -424,25 +440,44 @@ def parse_xls(path: str, types=tuple(TYPES)) -> dict[str, XlsSeries]:
 
 # ---------------------------------------------------------------- parsing: listy emisyjne
 
-def parse_le_listing(page_html: str) -> dict[str, str]:
-    """<option value="/listy-emisyjne/?id=edo07829,edo">EDO0829</option> -> {'EDO0829': '/listy-emisyjne/?id=edo07829'}.
+def parse_json(text: str):
+    try:
+        return json.loads(text)
+    except ValueError as e:
+        raise BuildError(f"not a JSON document: {e}") from e
 
-    Keyed by the visible label: the site's ids contain typos (edo07829, edo01028). The ',edo' suffix is
-    for the page's JS only; requesting it returns 404."""
+
+def parse_le_listing(text: str) -> dict[str, str]:
+    """{"edo": [{"id": "edo07829", "name": "EDO0829"}, ...], ...} -> {'EDO0829': 'edo07829'}.
+
+    Keyed by the visible name: the site's ids contain typos (edo07829, edo01028)."""
     out = {}
-    for m in re.finditer(r'<option\b[^>]*value="(/(?:listy-emisyjne|archiwum-listow-emisyjnych)/\?id=[^"]+)"[^>]*>(.*?)</option>',
-                         page_html, re.S):
-        label = re.sub(r"\s+", "", html.unescape(re.sub(r"<[^>]+>", "", m.group(2)))).upper()
-        if re.fullmatch(r"[A-Z]{2,4}\d{4}", label):
-            out.setdefault(label, html.unescape(m.group(1)).split(",")[0])
+    try:
+        for entries in parse_json(text).values():
+            for e in entries:
+                code = re.sub(r"\s+", "", e["name"]).upper()
+                if re.fullmatch(r"[A-Z]{2,4}\d{4}", code):
+                    out.setdefault(code, str(e["id"]))
+    except (AttributeError, KeyError, TypeError) as e:
+        raise BuildError(f"LE listing: unexpected structure ({type(e).__name__}: {e})") from e
     return out
 
 
-def parse_le_pdf_link(page_html: str) -> str:
-    m = re.search(r'(?:href|data|src)="([^"]*/media_files/[0-9a-f-]+\.pdf)', page_html)
-    if not m:
-        raise BuildError("page: no PDF link")
-    return urllib.parse.urljoin(OS_BASE + "/", m.group(1))
+def parse_pdf_link(text: str) -> str:
+    """issue-search / table-search JSON -> absolute URL of the PDF (only the site's own /api/public/ files)."""
+    doc = parse_json(text)
+    link = doc.get("file_url") if isinstance(doc, dict) else None
+    if not (isinstance(link, str) and re.fullmatch(PDF_LINK, link)):
+        raise BuildError(f"document: no PDF link (file_url {link!r})")
+    return OS_BASE + link
+
+
+def fetch_document(url: str, json_name: str, pdf_name: str, offline: bool) -> None:
+    """JSON description -> its PDF, into the cache. No request at all when the PDF is already there."""
+    if pdf_cached(pdf_name):
+        return
+    doc = fetch(url, json_name, DOC_MAX_AGE_H, offline, kind="doc_json").decode("utf-8")
+    fetch(parse_pdf_link(doc), pdf_name, None, offline, kind="pdf")
 
 
 @dataclass
@@ -500,15 +535,22 @@ def le_only_series(code: str, btype: str, le: LeTerms) -> XlsSeries:
 
 # ---------------------------------------------------------------- parsing: tabela odsetkowa
 
-def parse_to_listing(page_html: str) -> tuple[dict[str, str], dict[str, dict[dt.date, str]]]:
-    """tabela-odsetkowa selects -> ({code: issueId}, {issueId: {period start: tableId}})."""
+def parse_to_listing(text: str) -> tuple[dict[str, str], dict[str, dict[dt.date, str]]]:
+    """[{"id": "edo1027", "name": "EDO1027", "tables": [{"id": 91, "label": "2026-10-01 -> 2027-10-01"}]}, ...]
+    -> ({code: issueId}, {issueId: {period start: tableId}}).
+
+    A few periods are listed twice (two uploads of the same table): the last one is used."""
     issues, tables = {}, {}
-    for v, t in re.findall(r'<option\b[^>]*value="(\d+),[a-z]{3}"[^>]*>(.*?)</option>', page_html, re.S):
-        issues[re.sub(r"\s+", "", html.unescape(t)).upper()] = v
-    for tid, iid, t in re.findall(r'<option\b[^>]*value="(\d+),(\d+)"[^>]*>(.*?)</option>', page_html, re.S):
-        m = re.search(r"(\d{4})-(\d{2})-(\d{2})\s*-", html.unescape(t))
-        if m:
-            tables.setdefault(iid, {})[dt.date(*map(int, m.groups()))] = tid
+    try:
+        for e in parse_json(text):
+            iid = str(e["id"])
+            issues[re.sub(r"\s+", "", e["name"]).upper()] = iid
+            for t in e["tables"]:
+                m = re.match(r"\s*(\d{4})-(\d{2})-(\d{2})\s*-", t["label"])
+                if m:
+                    tables.setdefault(iid, {})[dt.date(*map(int, m.groups()))] = str(int(t["id"]))
+    except (AttributeError, KeyError, TypeError, ValueError) as e:
+        raise BuildError(f"interest-table listing: unexpected structure ({type(e).__name__}: {e})") from e
     return issues, tables
 
 
@@ -545,7 +587,7 @@ class NoTable(BuildError):
 
 def load_to_listing(offline: bool):
     url, name, age = TO_LISTING
-    return parse_to_listing(fetch(url, name, age, offline, kind="to_listing").decode("utf-8", "replace"))
+    return parse_to_listing(fetch(url, name, age, offline, kind="to_listing").decode("utf-8"))
 
 
 def parse_to_text(text: str) -> tuple[Decimal, str, int]:
@@ -576,16 +618,9 @@ def to_table(code: str, k: int, start: dt.date, to_listing, offline: bool) -> tu
     tid = tables.get(iid, {}).get(start) if iid else None
     if tid is None:
         raise NoTable(f"no interest table for {code} period starting {start}")
-    pdf_name = f"to/{tid}.pdf"
-    pdf_path = os.path.join(CACHE, pdf_name)
-    cached = False
-    if os.path.exists(pdf_path):
-        with open(pdf_path, "rb") as f:
-            cached = _valid(f.read(8), "pdf")
-    if not cached:
-        pg = fetch(f"{OS_BASE}/tabela-odsetkowa/?table_id={tid}", f"to/{tid}.html", None, offline,
-                   kind="page_with_pdf")
-        fetch(parse_le_pdf_link(pg.decode("utf-8", "replace")), pdf_name, None, offline, kind="pdf")
+    # "tt/", not the old "to/": the new site renumbered the tables, old ids must not meet new ones
+    pdf_name = f"tt/{tid}.pdf"
+    fetch_document(f"{OS_API}/treasury-bond-table-search?table_id={tid}", f"tt/{tid}.json", pdf_name, offline)
     rate, tcode, period = parse_to_text(cached_pdf_text(pdf_name))
     if (tcode, period) != (code, k + 1):
         raise Mislabeled(f"table {tid} listed for {code} period {k + 1} is {tcode} period {period} (mislabeled)")
@@ -1040,12 +1075,16 @@ def main(argv=None) -> int:
 
 
 def load_le(code: str, btype: str, listing: dict, offline: bool) -> LeTerms:
-    path = listing.get(code)
-    if path is None:
-        raise BuildError("not in LE listings")
-    pg = fetch(OS_BASE + path, f"le/{code}.html", None, offline, kind="page_with_pdf")
-    fetch(parse_le_pdf_link(pg.decode("utf-8", "replace")), f"le/{code}.pdf", None, offline, kind="pdf")
-    return parse_le_text(cached_pdf_text(f"le/{code}.pdf"), btype)
+    """Terms from the LE PDF. A cached PDF is enough: the site drops matured series from its listing while
+    they are still in scope (SCOPE_GRACE_MONTHS)."""
+    pdf_name = f"le/{code}.pdf"
+    if not pdf_cached(pdf_name):
+        issue_id = listing.get(code)
+        if issue_id is None:
+            raise BuildError("not in LE listings")
+        fetch_document(f"{OS_API}/treasury-bond-issue-search?issue_id={urllib.parse.quote(issue_id)}",
+                       f"le/{code}.json", pdf_name, offline)
+    return parse_le_text(cached_pdf_text(pdf_name), btype)
 
 
 def build(args) -> int:
@@ -1068,11 +1107,8 @@ def build(args) -> int:
     if not scope:
         raise BuildError("no series in scope")
 
-    listing = {}
-    for url, name, age in LE_LISTINGS:
-        body = fetch(url, name, age, args.offline, kind="le_listing").decode("utf-8", "replace")
-        for k, v in parse_le_listing(body).items():
-            listing.setdefault(k, v)
+    url, name, age = LE_LISTING
+    listing = parse_le_listing(fetch(url, name, age, args.offline, kind="le_listing").decode("utf-8"))
 
     unknown = find_unknown_types(set(xls_foreign_codes(os.path.join(CACHE, "mf.xls"))) | set(listing), today)
     for prefix, codes in unknown.items():

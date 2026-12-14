@@ -94,14 +94,14 @@ class R1_NewestMonthMustBeVerified(unittest.TestCase):
     def test_fallback_to_older_month_is_not_verification(self):
         scope = {"EDO1035": b.XlsSeries("EDO1035", "EDO", dt.date(2025, 10, 1), [D("0.0560"), D("0.0550")], D("0.0200"), D("99.90")),
                  "EDO0935": b.XlsSeries("EDO0935", "EDO", dt.date(2025, 9, 1), [D("0.0560"), D("0.0540")], D("0.0200"), D("99.90"))}
-        listing = ('<option value="1,edo">EDO1035</option><option value="2,edo">EDO0935</option>'
-                   '<option value="11,2">2026-09-01 - 2027-09-01</option>').encode()
+        listing = (b'[{"id":"edo1035","name":"EDO1035","tables":[]},{"id":"edo0935","name":"EDO0935",'
+                   b'"tables":[{"id":11,"label":"2026-09-01 -> 2027-09-01"}]}]')
 
         def fake_fetch(url, name, age, offline, kind=None, referer=None):
-            if name == "to/listing.html":
+            if name == "to_listing.json":
                 return listing
-            if name.endswith(".html"):
-                return b'<html><a href="/media_files/0123abcd-0000.pdf">pdf</a></html>'
+            if name.endswith(".json"):
+                return b'{"file_url":"/api/public/0123abcd-0000.pdf"}'
             return b"%PDF-1.4"
 
         real = b.fetch, b.cached_pdf_text
@@ -139,7 +139,7 @@ class C1_HtmlErrorPageCachedForever(unittest.TestCase):
 
     def test_bad_page_is_refetched(self):
         pages = [b"<html><body>Przerwa techniczna</body></html>",
-                 b'<html><a href="/media_files/0123abcd-0000.pdf">LE</a></html>', b"%PDF-1.4 x"]
+                 b'{"file_url":"/api/public/0123abcd-0000.pdf","name":"ROR1027"}', b"%PDF-1.4 x"]
 
         class Resp:
             def __init__(self, body):
@@ -160,7 +160,7 @@ class C1_HtmlErrorPageCachedForever(unittest.TestCase):
             if not served:
                 body = pages[0]                                   # first request: maintenance page, HTTP 200
             else:
-                body = pages[2] if "/media_files/" in req.full_url else pages[1]
+                body = pages[2] if "/api/public/" in req.full_url else pages[1]
             served.append(req.full_url)
             return Resp(body)
 
@@ -170,7 +170,7 @@ class C1_HtmlErrorPageCachedForever(unittest.TestCase):
         with tempfile.TemporaryDirectory() as d:
             b.CACHE, b.urllib.request.urlopen, b.REQUEST_DELAY_S = d, fake_urlopen, 0
             b.cached_pdf_text = lambda n: le_text
-            listing = {"ROR1027": "/listy-emisyjne/?id=ror1027"}
+            listing = {"ROR1027": "ror1027"}
             try:
                 with self.assertRaises(b.BuildError):
                     b.load_le("ROR1027", "ROR", listing, False)        # day 1: maintenance page

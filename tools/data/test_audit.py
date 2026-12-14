@@ -117,10 +117,11 @@ class A5_PdfFailurePoisonsCache(unittest.TestCase):
         with tempfile.TemporaryDirectory() as d:
             cache = os.path.join(d, "cache")
             os.makedirs(os.path.join(cache, "le"))
-            for n in ("mf_page.html", "mf.xls", "le_listing_0.html", "le_listing_1.html"):
+            for n in ("mf_page.html", "mf.xls", "le_listing.json"):
                 for suf in ("", ".meta.json"):
                     shutil.copy(os.path.join(REAL_CACHE, n + suf), os.path.join(cache, n + suf))
-            shutil.copy(os.path.join(REAL_CACHE, "le", code + ".html"), os.path.join(cache, "le", code + ".html"))
+            with open(os.path.join(cache, "le", code + ".json"), "w", encoding="utf-8") as f:
+                f.write('{"file_url":"/api/public/0123abcd-0000.pdf"}')
             with open(os.path.join(cache, "le", code + ".pdf"), "wb") as f:
                 f.write(b"<html><body>Przepraszamy, serwis chwilowo niedostepny</body></html>")
             real_parse = b.parse_xls

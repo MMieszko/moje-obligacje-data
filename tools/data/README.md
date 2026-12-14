@@ -78,14 +78,14 @@ zależy od zegara ani od treści opublikowanego `data/series.json`, gdy oczekiwa
 daty są wstrzykiwane (`--today` wyliczane z daty arkusza w cache), oferty porównawcze podawane jako fixture.
 
 Cache: `tools/data/cache/` (w `.gitignore`). Strona MF i arkusz odświeżane, gdy cache starszy niż 12 h;
-bieżący listing LE i listing tabel odsetkowych co 20 h; archiwum LE raz w tygodniu. Strony HTML listów
-i tabel oraz ich PDF-y są niezmienne: poprawnie zwalidowane zostają w cache na zawsze, ponownie pobierane
-są tylko te, które nie przeszły walidacji. Pierwszy build to ~1000
+listing LE i listing tabel odsetkowych (JSON z `obligacjeskarbowe.pl/api/modules/treasury-bond-*`, nowa strona
+od 2026-12-04) co 20 h. PDF-y listów (`le/`) i tabel (`tt/`; `to/` to stara numeracja tabel, nieużywana) są
+niezmienne: poprawnie zwalidowane zostają w cache na zawsze i nie wymagają żadnego żądania. Pierwszy build to ~1000
 żądań (1 s przerwy, prawdziwy User-Agent, ~25 min); codzienne przebiegi: kilka-kilkanaście żądań.
 
 **Odporność cache:** pobrany plik musi przejść kontrolę swojego rodzaju, zanim trafi do cache: `%PDF`,
-`D0CF11E0` dla XLS, a strony HTML dodatkowo znacznik treści (strona MF: „obligacji detalicznych”, listingi:
-opcje `<select>`, strona listu/tabeli: link do PDF). Strona przerwy technicznej albo WAF z kodem 200 nie jest
+`D0CF11E0` dla XLS, strona MF znacznik treści „obligacji detalicznych”, JSON-y poprawną strukturę (listingi: niepuste,
+opis listu/tabeli: link do PDF). Strona przerwy technicznej albo WAF z kodem 200 nie jest
 więc zapisywana ani ponawiana w tym przebiegu; następny przebieg pyta ponownie. Zapis przez plik
 tymczasowy + rename; plik w cache, który nie przechodzi kontroli, jest ignorowany; `.txt` z PDF-a powstaje
 tylko z niepustego tekstu. Gdy sieć zawiedzie, używana jest ostatnia poprawna kopia z cache (alert B).
