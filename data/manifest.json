@@ -1,10 +1,10 @@
 {
- "version": 2026120200,
+ "version": 2026122100,
  "schema": 1,
  "files": {
   "series.json": {
-   "sha256": "72caf00417cbff100797ca4ed20dd620827a05fabc42b6bfa72741d42790ba9b",
-   "bytes": 130320
+   "sha256": "54015b69b543401f6b0ef04f993db3f007865f36ddbb903727e85d58e96cc26c",
+   "bytes": 136861
   }
  }
 }
