@@ -1,7 +1,7 @@
 {
  "schema": 1,
- "version": 2026122100,
- "generatedAt": "2026-12-21T15:28:19+00:00",
+ "version": 2026122200,
+ "generatedAt": "2026-12-22T14:03:40+00:00",
  "source": "MF 'Dane dotyczące obligacji detalicznych' https://www.gov.pl/attachment/7b775a9f-cd3b-465c-8b40-20aaec161b88 (Last-Modified 2026-12-11); early-redemption fee from listy emisyjne, obligacjeskarbowe.pl",
  "series": {
   "OTS1126": {
@@ -789,13 +789,36 @@
     "0.0390",
     "0.0390",
     "0.0390",
+    "0.0390",
     "0.0390"
    ],
    "margin": "0.0015",
    "earlyRedemptionFee": "0.70",
    "conversionPrice": "99.90",
    "firstRateFixed": true,
-   "source": "XLS"
+   "source": "XLS",
+   "rateSources": [
+    "XLS",
+    "XLS",
+    "XLS",
+    "XLS",
+    "XLS",
+    "XLS",
+    "XLS",
+    "XLS",
+    "XLS",
+    "XLS",
+    "XLS",
+    "XLS",
+    "XLS",
+    "XLS",
+    "XLS",
+    "XLS",
+    "XLS",
+    "XLS",
+    "XLS",
+    "TO"
+   ]
   },
   "DOR0727": {
    "type": "DOR",
@@ -818,13 +841,35 @@
     "0.0390",
     "0.0390",
     "0.0390",
+    "0.0390",
     "0.0390"
    ],
    "margin": "0.0015",
    "earlyRedemptionFee": "0.70",
    "conversionPrice": "99.90",
    "firstRateFixed": true,
-   "source": "XLS"
+   "source": "XLS",
+   "rateSources": [
+    "XLS",
+    "XLS",
+    "XLS",
+    "XLS",
+    "XLS",
+    "XLS",
+    "XLS",
+    "XLS",
+    "XLS",
+    "XLS",
+    "XLS",
+    "XLS",
+    "XLS",
+    "XLS",
+    "XLS",
+    "XLS",
+    "XLS",
+    "XLS",
+    "TO"
+   ]
   },
   "DOR0827": {
    "type": "DOR",
@@ -846,13 +891,34 @@
     "0.0390",
     "0.0390",
     "0.0390",
+    "0.0390",
     "0.0390"
    ],
    "margin": "0.0015",
    "earlyRedemptionFee": "0.70",
    "conversionPrice": "99.90",
    "firstRateFixed": true,
-   "source": "XLS"
+   "source": "XLS",
+   "rateSources": [
+    "XLS",
+    "XLS",
+    "XLS",
+    "XLS",
+    "XLS",
+    "XLS",
+    "XLS",
+    "XLS",
+    "XLS",
+    "XLS",
+    "XLS",
+    "XLS",
+    "XLS",
+    "XLS",
+    "XLS",
+    "XLS",
+    "XLS",
+    "TO"
+   ]
   },
   "DOR0927": {
    "type": "DOR",
@@ -873,13 +939,33 @@
     "0.0390",
     "0.0390",
     "0.0390",
+    "0.0390",
     "0.0390"
    ],
    "margin": "0.0015",
    "earlyRedemptionFee": "0.70",
    "conversionPrice": "99.90",
    "firstRateFixed": true,
-   "source": "XLS"
+   "source": "XLS",
+   "rateSources": [
+    "XLS",
+    "XLS",
+    "XLS",
+    "XLS",
+    "XLS",
+    "XLS",
+    "XLS",
+    "XLS",
+    "XLS",
+    "XLS",
+    "XLS",
+    "XLS",
+    "XLS",
+    "XLS",
+    "XLS",
+    "XLS",
+    "TO"
+   ]
   },
   "DOR1027": {
    "type": "DOR",
@@ -1165,13 +1251,25 @@
     "0.0390",
     "0.0390",
     "0.0390",
+    "0.0390",
     "0.0390"
    ],
    "margin": "0.0015",
    "earlyRedemptionFee": "0.70",
    "conversionPrice": "99.90",
    "firstRateFixed": true,
-   "source": "XLS"
+   "source": "XLS",
+   "rateSources": [
+    "XLS",
+    "XLS",
+    "XLS",
+    "XLS",
+    "XLS",
+    "XLS",
+    "XLS",
+    "XLS",
+    "TO"
+   ]
   },
   "DOR0628": {
    "type": "DOR",
@@ -1183,13 +1281,24 @@
     "0.0390",
     "0.0390",
     "0.0390",
+    "0.0390",
     "0.0390"
    ],
    "margin": "0.0015",
    "earlyRedemptionFee": "0.70",
    "conversionPrice": "99.90",
    "firstRateFixed": true,
-   "source": "XLS"
+   "source": "XLS",
+   "rateSources": [
+    "XLS",
+    "XLS",
+    "XLS",
+    "XLS",
+    "XLS",
+    "XLS",
+    "XLS",
+    "TO"
+   ]
   },
   "DOR0728": {
    "type": "DOR",
@@ -1200,13 +1309,23 @@
     "0.0390",
     "0.0390",
     "0.0390",
+    "0.0390",
     "0.0390"
    ],
    "margin": "0.0015",
    "earlyRedemptionFee": "0.70",
    "conversionPrice": "99.90",
    "firstRateFixed": true,
-   "source": "XLS"
+   "source": "XLS",
+   "rateSources": [
+    "XLS",
+    "XLS",
+    "XLS",
+    "XLS",
+    "XLS",
+    "XLS",
+    "TO"
+   ]
   },
   "DOR0828": {
    "type": "DOR",
@@ -1216,13 +1335,22 @@
     "0.0390",
     "0.0390",
     "0.0390",
+    "0.0390",
     "0.0390"
    ],
    "margin": "0.0015",
    "earlyRedemptionFee": "0.70",
    "conversionPrice": "99.90",
    "firstRateFixed": true,
-   "source": "XLS"
+   "source": "XLS",
+   "rateSources": [
+    "XLS",
+    "XLS",
+    "XLS",
+    "XLS",
+    "XLS",
+    "TO"
+   ]
   },
   "DOR0928": {
    "type": "DOR",
@@ -1231,13 +1359,21 @@
     "0.0415",
     "0.0390",
     "0.0390",
+    "0.0390",
     "0.0390"
    ],
    "margin": "0.0015",
    "earlyRedemptionFee": "0.70",
    "conversionPrice": "99.90",
    "firstRateFixed": true,
-   "source": "XLS"
+   "source": "XLS",
+   "rateSources": [
+    "XLS",
+    "XLS",
+    "XLS",
+    "XLS",
+    "TO"
+   ]
   },
   "DOR1028": {
    "type": "DOR",
